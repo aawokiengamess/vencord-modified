@@ -95,7 +95,7 @@ export interface DirectoryBadge {
 // LIVE GITHUB GIST SYNC CONFIG
 // Replace GIST_ID with your GitHub Gist ID containing a file named "badges.json"
 // ============================================================================
-export const BADGE_GIST_ID = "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";
+
 export const BADGE_GIST_FILENAME = "badges.json";
 
 const svgToDataUrl = (svg: string) =>
@@ -262,27 +262,10 @@ export function setSyncedUserBadges(next: Record<string, string[]>) {
 }
 
 export async function refreshRemoteBadges(): Promise<Record<string, string[]>> {
-    if (!BADGE_GIST_ID || BADGE_GIST_ID === "YOUR_GIST_ID_HERE") {
-        return remoteUserBadges;
-    }
+    
 
-    try {
-        const res = await fetch(`https://api.github.com/gists/${BADGE_GIST_ID}?t=${Date.now()}`, {
-            headers: { Accept: "application/vnd.github+json" }
-        });
-        if (!res.ok) return remoteUserBadges;
-
-        const data = await res.json();
-        const fileContent = data?.files?.[BADGE_GIST_FILENAME]?.content;
-        if (fileContent) {
-            const parsed = JSON.parse(fileContent);
-            if (parsed && typeof parsed === "object") {
-                remoteUserBadges = parsed;
-            }
-        }
-    } catch (err) {
-        console.error("[VencordBadges] Failed to sync remote badges:", err);
-    }
+    
+     
 
     return remoteUserBadges;
 }
