@@ -25,6 +25,10 @@ import definePlugin, { IconProps, OptionType } from "@utils/types";
 import { waitFor } from "@webpack";
 import { React } from "@webpack/common";
 import type { ComponentType, PropsWithChildren, ReactNode } from "react";
+import DevelopersTab from "@components/settings/tabs/vencord/DevelopersTab";
+import BadgeStudioTab from "@components/settings/tabs/vencord/BadgeStudioTab";
+import StaffPanelTab from "@components/settings/tabs/vencord/StaffPanelTab";
+
 
 import gitHash from "~git-hash";
 
@@ -207,6 +211,40 @@ export default definePlugin({
                 Component: BackupAndRestoreTab,
                 Icon: BackupRestoreIcon
             }),
+
+            buildEntry({
+            key: "vencord_developers",
+            title: "Vencord Developers",
+            Component: DevelopersTab,
+            Icon: ({ width = 20, height = 20 }) => (
+            <svg width={width} height={height} viewBox="0 0 24 24" fill="currentColor">
+            <path d="M9.4 16.6L4.8 12l4.6-4.6L8 6l-6 6 6 6 1.4-1.4zm5.2 0l4.6-4.6-4.6-4.6L16 6l6 6-6 6-1.4-1.4z" />
+            </svg>
+            )
+             }),
+             buildEntry({
+    key: "vencord_badge_studio",
+    title: "Badge Studio",
+    panelTitle: "Custom Badge & Profile Studio",
+    Component: BadgeStudioTab,
+    Icon: ({ width = 20, height = 20 }) => (
+        <svg width={width} height={height} viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z" />
+        </svg>
+    )
+}),
+buildEntry({
+    key: "vencord_staff_panel",
+    title: "Vencord Staff Panel",
+    Component: StaffPanelTab,
+    Icon: ({ width = 20, height = 20 }) => (
+        <svg width={width} height={height} viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm0 10.99h7c-.53 4.12-3.28 7.79-7 8.94V12H5V6.3l7-3.11v8.8z" />
+        </svg>
+    )
+}),
+
+
             !IS_STANDALONE && PatchHelperTab && buildEntry({
                 key: "vencord_patch_helper",
                 title: "Patch Helper",

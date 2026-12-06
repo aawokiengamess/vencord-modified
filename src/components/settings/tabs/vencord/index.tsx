@@ -15,6 +15,10 @@
  * You should have received a copy of the GNU General Public License
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
 */
+import { SpecialCard } from "@components/settings/SpecialCard";
+import { QuickAction, QuickActionCard } from "@components/settings/QuickAction";
+import { SettingsTab, wrapTab } from "@components/settings/tabs/BaseTab";
+import { Switch } from "@components/Switch";
 
 import { openNotificationLogModal } from "@api/Notifications/notificationLog";
 import { useSettings } from "@api/Settings";
